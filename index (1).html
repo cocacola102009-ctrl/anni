@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>11 Months Together 💗</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:#ffe4ec;
+  text-align:center;
+  overflow-x:hidden;
+  color:#333;
+}
+
+/* INTRO SCREEN */
+.intro{
+  position:fixed;
+  inset:0;
+  background:#ffe4ec;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:10;
+  transition:.6s;
+}
+
+.hidden{
+  opacity:0;
+  pointer-events:none;
+}
+
+.choice-btn{
+  margin:10px;
+  padding:14px 28px;
+  border:none;
+  border-radius:999px;
+  background:#ff8fa3;
+  color:white;
+  font-size:1rem;
+  cursor:pointer;
+  box-shadow:0 10px 20px rgba(0,0,0,.15);
+}
+
+.choice-btn:hover{transform:scale(1.08);}
+
+.sad{
+  opacity:0;
+  margin-top:12px;
+  transition:.3s;
+}
+.showSad{opacity:1;}
+
+/* BACKGROUND FLOAT */
+.background{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  overflow:hidden;
+}
+
+.float{
+  position:absolute;
+  animation:floatUp linear infinite;
+}
+
+@keyframes floatUp{
+  from{transform:translateY(110vh);}
+  to{transform:translateY(-15vh);}
+}
+
+/* CONTENT */
+.hero{
+  padding:80px 20px 20px;
+}
+
+h1{
+  font-family:'Playfair Display',serif;
+  font-size:3rem;
+  margin:0;
+}
+
+.subtitle{
+  opacity:.7;
+}
+
+.photo-card{
+  width:min(520px,90%);
+  margin:40px auto;
+  background:white;
+  padding:14px;
+  border-radius:28px;
+  box-shadow:0 20px 40px rgba(0,0,0,.12);
+}
+
+.photo-card img{
+  width:100%;
+  border-radius:20px;
+}
+
+.letter{
+  max-width:700px;
+  margin:30px auto;
+  background:white;
+  padding:32px;
+  border-radius:26px;
+  line-height:1.8;
+  box-shadow:0 15px 35px rgba(0,0,0,.1);
+}
+
+.main-btn{
+  margin-top:25px;
+  padding:14px 26px;
+  border:none;
+  border-radius:999px;
+  background:#ff8fa3;
+  color:white;
+  cursor:pointer;
+}
+
+.main-btn:hover{transform:scale(1.08);}
+
+/* BOUQUET */
+.bouquet{
+  font-size:70px;
+  opacity:0;
+  transform:scale(.6);
+  transition:1s;
+  margin:40px auto;
+}
+
+.showBouquet{
+  opacity:1;
+  transform:scale(1);
+  animation:floatBouquet 3s ease-in-out infinite;
+}
+
+@keyframes floatBouquet{
+  0%{transform:translateY(0);}
+  50%{transform:translateY(-12px);}
+  100%{transform:translateY(0);}
+}
+
+footer{
+  margin:60px 0 30px;
+  opacity:.6;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div class="intro" id="intro">
+  <h2>Do you want to open our 11th month surprise? 💌</h2>
+  <button class="choice-btn" onclick="chooseYes()">Yes 💗</button>
+  <button class="choice-btn" onclick="chooseNo()">No 🙈</button>
+  <div id="sadMsg" class="sad">😢 try again</div>
+</div>
+
+<div class="background" id="bg"></div>
+
+<div class="hero">
+  <h1>11 Months Together ❤️</h1>
+  <div class="subtitle">a small universe made just for us</div>
+</div>
+
+<div class="photo-card">
+  <!-- YOUR ORIGINAL IMAGE -->
+  <img src="IMG_2584.PNG">
+</div>
+
+<div class="letter">
+Helu chị hân của bé nha đây là phần quà mà bé đã muốn làm cho chị mà dang dở từ đợt valentine xlui chị iuu nhìu nhaaa,<br><br>
+chị còn 1 phần quà nữa là sẽ dc mua quà mình cùng chọn chung nè happy 11 tháng bên nhau nhaaa ny bé ơiiii ❤️
+<br><br>
+<button class="main-btn" onclick="revealBouquet()">open your flowers 🌸</button>
+</div>
+
+<div id="bouquet" class="bouquet">🌸🤍🌷💐🌷🤍🌸</div>
+
+<footer>
+Made with love for our 11th month 💗
+</footer>
+
+<script>
+
+const bg=document.getElementById("bg");
+
+function create(symbol){
+  const el=document.createElement("div");
+  el.className="float";
+  el.style.left=Math.random()*100+"vw";
+  el.style.fontSize=(22+Math.random()*20)+"px";
+  el.style.animationDuration=(10+Math.random()*10)+"s";
+  el.innerHTML=symbol;
+  bg.appendChild(el);
+  setTimeout(()=>el.remove(),20000);
+}
+
+setInterval(()=>create("❤"),900);
+setInterval(()=>create("🐰"),1500);
+
+function chooseYes(){
+  document.getElementById("intro").classList.add("hidden");
+}
+
+function chooseNo(){
+  const sad=document.getElementById("sadMsg");
+  sad.classList.add("showSad");
+  setTimeout(()=>sad.classList.remove("showSad"),2000);
+}
+
+function revealBouquet(){
+  const bouquet=document.getElementById("bouquet");
+  bouquet.classList.add("showBouquet");
+  bouquet.scrollIntoView({behavior:"smooth"});
+}
+
+</script>
+
+</body>
+</html>
